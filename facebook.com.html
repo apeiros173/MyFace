@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>FaceClone</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<link rel="shortcut icon" href="https://img.icons8.com/ios-filled/50/228BE6/facebook-new.png" type="image/x-icon">
+
+<body>
+<script src="app.js"></script>
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="nav-left">
+    <div class="logo">f</div>
+    <input type="text" placeholder="Buscar en FaceClone">
+  </div>
+
+<div class="login-screen" id="login">
+  <div class="login-box">
+    <h1>FaceClone</h1>
+    <input type="text" placeholder="Usuario" id="user">
+    <button onclick="login()">Entrar</button>
+  </div>
+</div>
+
+  <div class="nav-center">
+    <span class="nav-icon" id="darkToggle"><img src="iconos/modo-oscuro.png" alt="Modo oscuro"></span>
+    <span class="nav-icon active"><img src="iconos/inicio.png" alt="Inicio"></span>
+    <span class="nav-icon"><img src="iconos/reels.png" alt="Reels"></span>
+
+<span class="nav-icon">
+  <img src="iconos/shop.png" alt="Shop">
+</span>
+
+<span class="nav-icon">
+  <img src="iconos/amigos.png" alt="Amigos">
+</span>
+  </div>
+
+  <div class="nav-right">
+    <img src="https://i.pravatar.cc/40" class="avatar">
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="container">
+
+  <!-- SIDEBAR LEFT -->
+  <aside class="sidebar left">
+    <div class="side-item">
+  <img src="iconos/inicio.png"> Inicio
+</div>
+
+<div class="side-item">
+  <img src="iconos/amigos.png"> Perfil
+</div>
+
+<div class="side-item">
+  <img src="iconos/amigos.png"> Amigos
+</div>
+
+<div class="side-item">
+  <img src="iconos/reels.png"> Watch
+</div>
+    <a href="../ClearTube.com/index.html" class="side-item">
+      <img src="iconos/MyTube.png" alt="youtube">
+      <span>MyTube</span>
+    </a>
+    <a href="../whatsapp/web.whatsapp.html" class="side-item">
+      <img src="iconos/MyChat.png" alt="whatsapp">
+      <span>MyChat</span>
+    </a>
+  </aside>
+
+  <!-- FEED -->
+  <section class="feed">
+
+    <!-- CREATE POST -->
+    <div class="card create-post">
+      <input type="text" placeholder="¿Qué estás pensando?">
+      <div class="post-actions">
+        <span> <img src="iconos/fotos.png">Foto</span>
+        <span><img src="iconos/sentimiento.png">Sentimiento</span>
+      </div>
+    </div>
+
+    <!-- POST -->
+    <div class="card post">
+      <div class="post-header">
+        <img src="https://i.pravatar.cc/40?img=5" class="avatar">
+        <div>
+          <strong>Ana[Usuario Fake]</strong>
+          <small>Hace 1 h</small>
+        </div>
+      </div>
+      <p>Este es un post falso para un proyecto escolar 😎</p>
+      <div class="post-buttons">
+        <button><img src="iconos/like.png"> Me gusta</button>
+
+        <button><img src="iconos/comentarios.png"> Comentar</button>
+
+        <button><img src="iconos/compartir.png"> Compartir</button>
+      </div>
+    </div>
+
+    <!-- POST -->
+    <div class="card post">
+      <div class="post-header">
+        <img src="https://i.pravatar.cc/40?img=3" class="avatar">
+        <div>
+          <strong>Pepe[Usuario Fake]</strong>
+          <small>Hace 1 h</small>
+        </div>
+      </div>
+      <p>Este es un post falso para un proyecto escolar 😎</p>
+      <div class="post-buttons">
+        <button><img src="iconos/like.png"> Me gusta</button>
+
+        <button><img src="iconos/comentarios.png"> Comentar</button>
+
+        <button><img src="iconos/compartir.png"> Compartir</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- SIDEBAR RIGHT -->
+  <aside class="sidebar right">
+    <h4>Contactos</h4>
+    <div class="contact">
+      <img src="https://i.pravatar.cc/30?img=8">
+      Juan
+    </div>
+    <div class="contact">
+      <img src="https://i.pravatar.cc/30?img=12">
+      Carlos
+    </div>
+  </aside>
+
+</main>
+<script>
+  const toggle = document.getElementById("darkToggle");
+const toggleImg = toggle.querySelector("img");
+
+toggle.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+
+  toggleImg.src = document.body.classList.contains("dark")
+    ? "iconos/modo-claro.png"
+    : "iconos/modo-oscuro.png";
+});
+
+function login() {
+  const user = document.getElementById("user").value;
+  if (!user) return;
+
+  localStorage.setItem("user", user);
+  document.getElementById("login").style.display = "none";
+}
+
+if (localStorage.getItem("user")) {
+  document.getElementById("login").style.display = "none";
+}
+
+</script>
+</body>
+</html>
